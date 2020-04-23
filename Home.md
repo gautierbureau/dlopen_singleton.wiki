@@ -18,13 +18,11 @@ cmake --install b-d
 #!/bin/bash
 
 cmake -S . -B build-static -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=install-static -DLIBRARY_TYPE=STATIC \
-  -DMSVC_STATIC_RUNTIME_LIBRARY=OFF \
   -DBoost_DIR= -G "Unix Makefiles" || exit 1
 cmake --build build-static || exit 1
 (cd build-static && make install) || exit 1
 
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=install -DLIBRARY_TYPE=SHARED \
-  -DMSVC_STATIC_RUNTIME_LIBRARY=OFF \
   -DBoost_DIR= -G "Unix Makefiles" || exit 1
 cmake --build build || exit 1
 (cd build && make install) || exit 1
